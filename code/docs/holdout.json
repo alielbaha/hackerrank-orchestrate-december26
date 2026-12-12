@@ -1,0 +1,15 @@
+{
+  "locked_at": "2026-12-12T15:26:02+01:00",
+  "selection_basis": "Public request texts only. Keep the worked output for every listed ID blind during development. The IDs are for evaluation only.",
+  "request_file": "dataset/sample_marketing_requests.csv",
+  "request_file_sha256": "a094dd534a3aac58dacd851c9ab3e5f04766c89a572e1c3ddc6f98d1ce3fa4d5",
+  "groups": [
+    {"cases": ["case_01", "case_04", "case_34"], "family": "Starbucks cutoff, completed test, and timestamped video edit"},
+    {"cases": ["case_13"], "family": "Pending and blocked scope review"},
+    {"cases": ["case_15"], "family": "Same-region archive versus live eligibility"},
+    {"cases": ["case_24"], "family": "Measured zero versus missing secondary evidence"},
+    {"cases": ["case_25"], "family": "Inclusive quality floor and one-event sensitivity"},
+    {"cases": ["case_33"], "family": "Peer copy and noncomparable peer performance"},
+    {"cases": ["case_636", "case_637"], "family": "GitHub experiment budget above and below the two-arm minimum"}
+  ]
+}

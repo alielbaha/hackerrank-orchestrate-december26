@@ -1,0 +1,16 @@
+{
+  "951577ec4a09c80896815c7ecc31426eec6dad24ec2edc789a2f4c88dbdb4578": {
+    "cup_count": 1,
+    "featured_flavor": "Da Hong Pao oolong",
+    "in_image_copy": "Da Hong Pao tea and tea’ramisu Da Hong Pao Milk tea with Cap",
+    "image_layout": "Tilted single-cup photo beside a tea inset",
+    "detail": "One tan cup with a cocoa-dusted cap in a tilted Polaroid-style frame, beside a tea inset labeled ‘Da Hong Pao tea’."
+  },
+  "bc48b62056e162a1f0544210309bbb1f4ee10de0aa98268d96493ab2a8e10dac": {
+    "cup_count": 2,
+    "featured_flavor": "matcha",
+    "in_image_copy": "Tiramisu Matcha Latte and Tiramisu Matcha Latte with Cap",
+    "image_layout": "Side-by-side cups in one photo",
+    "detail": "Two green matcha drinks in one frame, labeled as Tiramisu Matcha Latte and Tiramisu Matcha Latte with Cap."
+  }
+}

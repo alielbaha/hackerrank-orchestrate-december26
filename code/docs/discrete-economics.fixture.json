@@ -1,0 +1,19 @@
+{
+  "kind": "synthetic development fixture, independently calculated",
+  "budget_usd": 100,
+  "booking_rule": "At most one full-budget reservation. Leave all funds open if neither net contribution is positive.",
+  "secondary_limit_pct": 8,
+  "secondary_operator": "<=",
+  "incentive_cost_usd": 1,
+  "options": [
+    {"id": "A", "quote_usd": 100, "historical_spend_usd": 60, "historical_outcomes": 7, "secondary_numerator": 1, "secondary_denominator": 25, "gross_value_per_outcome_usd": "10.20"},
+    {"id": "B", "quote_usd": 100, "historical_spend_usd": 60, "historical_outcomes": 8, "secondary_numerator": 2, "secondary_denominator": 25, "gross_value_per_outcome_usd": "9.00"}
+  ],
+  "expected": {
+    "A": {"projected_whole_outcomes": 11, "net_value_usd": "1.20", "secondary_pct": 4},
+    "B": {"projected_whole_outcomes": 13, "net_value_usd": "4.00", "secondary_pct": 8},
+    "booking": "B",
+    "unallocated_usd": 0
+  },
+  "derivation": "Floor 100 x 7 / 60 to 11 and 100 x 8 / 60 to 13. Subtract the $1 incentive from gross unit value, then subtract $100 in media from total contribution. Both rates pass the inclusive 8% cap. Fractional projections would rank A higher, so this fixture catches omission of the required floor."
+}
