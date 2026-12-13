@@ -5,7 +5,7 @@ from datetime import date
 from decimal import Decimal
 import re
 
-from .main import Audit, d
+from .common import Audit, d
 
 
 def audit_scored_plan(db, request, plan, trace):

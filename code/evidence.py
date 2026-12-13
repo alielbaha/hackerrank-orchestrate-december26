@@ -95,7 +95,7 @@ def measurement_signature(report):
 
 
 class Evidence:
-    def __init__(self, dataset, case_id):
+    def __init__(self, dataset, case_id, *, historical_stills=True):
         self.dataset = dataset
         self.case_id = case_id
         self.trace = []
@@ -103,6 +103,7 @@ class Evidence:
         self.ambiguous_limits = set()
         self._comparisons = {}
         self._segments_attached = False
+        self.historical_stills = historical_stills
         self.db = sqlite3.connect(":memory:", uri=True)
         self.db.row_factory = sqlite3.Row
         for table in TABLES:
@@ -291,6 +292,8 @@ class Evidence:
         return visible
 
     def inspect_still(self, ad):
+        if not self.historical_stills:
+            return None
         media_dir = (self.dataset / "media").resolve()
         media = ad["media_path"] or ""
         path = (self.dataset / media).resolve()
