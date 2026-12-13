@@ -27,7 +27,7 @@ class Phase4Release(unittest.TestCase):
 
     def released(self, case_id):
         row = self.rows[case_id]
-        plan, trace = solve(row)
+        plan, trace = solve(row, reviewed_media=False)
         with closing(attach(DATASET)) as db:
             self.assertEqual(audit_scored_plan(db, row, plan, trace), [])
         return plan, trace

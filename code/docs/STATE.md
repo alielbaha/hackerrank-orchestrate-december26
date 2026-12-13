@@ -1,4 +1,24 @@
-# Phase 4B.1 · Inventory audit and media preparation
+# Phase 4B.3 · Native video with independent verification selected
+
+Native Gemini video with bounded audio is the primary perception path. The selected architecture adds targeted original-resolution frames, local OCR, isolated soundtrack checks, and independent confirmation before the numerical solver can use a cue. The pilot covered six authorized video views from five assets. It preserved source PTS and bounded the Cursor clip at 3,000 ms. [Architecture and experimental results](phase4b3.md)
+
+The controlled GitHub comparison recovered all three trigger labels at 8 FPS default. The 24 FPS default profile localized transitions more closely. High resolution did not consistently improve those findings. Native alone matched 8/10 independently reviewed allocations. Native plus targeted verification matched 10/10, with $864 funded and $471 unallocated. The explicitly audio-trimmed payloads validated for all six video views. Across the experiments, 28 attempts produced 24 validated records. All 101 regression tests and the independent numerical audit passed. Full-inventory use remains unvalidated.
+
+## Phase 4B.2-LIVE · Ten-view recovery complete
+
+**NO-GO for expansion.** The original Ramp response was discarded at validation, so its exact rejection cannot be reconstructed. The recovery aligned the API schema and prompt with the runtime's fractional box scale and added safe field-level diagnostics. The Ramp smoke passed and all ten selected views validated on `gemini-3.5-flash-lite`. The remaining views caught two reversed-coordinate errors, which passed after one retry each. Cumulative usage was 48,453 tokens across 13 generation attempts, at $0.04024197 estimated against the $0.50 ceiling. [Phase 4B.2 live report](phase4b2_live.md)
+
+The ten decisions reproduced the manual-review result at $864 funded and $471 unallocated. The comparison of 74 hosted facts with 23 manual facts found timing overstatements, a false logo-lighting claim, and omissions around the Starbucks pickup highlight and GitHub output heading. All 96 regression tests and the numerical audit of 500 requests passed. The held-out answer artifacts stayed blind and submission artifact paths were absent.
+
+## Phase 4B.2 · Gemini integration and visual pilot
+
+The Gemini Developer API adapter, spending ledger, observation cache, and fixed ten-view pilot are implemented. Google lists Gemini 3.5 Flash-Lite at $0.30 per million input tokens and $2.50 per million output and thinking tokens on the Standard tier. SDK 3.9.0 passed an offline configuration smoke test. Live inference stopped at the missing `GEMINI_API_KEY` preflight. There were zero model calls and zero cost. The controlled live pilot remains pending credential access. [Phase 4B.2 report](phase4b2.md) · [Google pricing](https://ai.google.dev/gemini-api/docs/pricing/)
+
+Direct review added 23 media facts from ten views, including an exact crop and two served windows from the same GitHub master. Seven cases now have supported allocations with verified media cues. Six of those allocations are new. `case_236` retains $105 for `ad_13` with the signed pickup cue established and the missing attachment on `ad_12` documented. `case_639` is a confirmed no-spend decision. `case_75` and `case_246` remain provisional. The crop evidence in `case_638` settles the render check while its historical cohort comparison is still open.
+
+The ten scoped plans passed the independent allocation audit. Phase 4B.1 inventory verification still covers its original 168 cases and 75 prepared views. The dataset and locked holdout stayed intact. The pilot created no submission artifacts and ran no bulk inference.
+
+## Phase 4B.1 · Inventory audit and media preparation
 
 The audit reconciles all 168 open Phase 4A requests. Of these, 133 have review packets and 35 need only documentary evidence at this stage. The 156 packets contain 141 distinct questions and 87 revised evidence groups. See the [audit](../../development/phase4b1/evidence/audit.json) for each documentary case and the [inventory](../../development/phase4b1/evidence/inventory.json) for each review packet, source, scope and cutoff.
 

@@ -30,7 +30,7 @@ HEADER = (
 )
 
 
-def solve(request, dataset=DATASET, *, numeric_only=False):
+def solve(request, dataset=DATASET, *, numeric_only=False, reviewed_media=True):
     req = request if isinstance(request, Requirements) else Requirements.from_request(request)
     guardrail = req.guardrail
     with Evidence(dataset, req.case_id) as source:
@@ -44,7 +44,7 @@ def solve(request, dataset=DATASET, *, numeric_only=False):
                       requirements=json.loads(compact_json(requirement_fields)))
         brief = source.brief(req.campaign_id)
         obligations = []
-        items, target, blocked = placements(source, req, obligations=obligations)
+        items, target, blocked = placements(source, req, obligations=obligations, reviewed_media=reviewed_media)
         funding_keys = {item.key for item in items}
         matched = []
         rationale = []

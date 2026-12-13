@@ -1,0 +1,11 @@
+/log.txt
+/agent-trace/
+/agent-trace.zip
+/chat_transcript.zip
+/code.zip
+/output.csv
+/submission-stage/
+/development/
+.env
+.env.*
+!.env.example

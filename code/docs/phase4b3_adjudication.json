@@ -1,0 +1,20 @@
+{
+  "positive_video_checks": [
+    "order_ahead",
+    "pickup_asap",
+    "pickup_schedule",
+    "postal_sign_and_board",
+    "animated_santa_card",
+    "automation_setup",
+    "release_draft_highlights",
+    "opening_with_laptop",
+    "laptop_throughout"
+  ],
+  "approaches": {
+    "A": ["order_ahead", "pickup_asap", "animated_santa_card", "automation_setup", "opening_with_laptop"],
+    "B": ["order_ahead", "pickup_asap", "postal_sign_and_board", "animated_santa_card", "automation_setup", "opening_with_laptop", "laptop_throughout"],
+    "C": ["order_ahead", "pickup_asap", "postal_sign_and_board", "animated_santa_card", "automation_setup", "release_draft_highlights", "opening_with_laptop"],
+    "D": ["order_ahead", "pickup_asap", "pickup_schedule", "postal_sign_and_board", "animated_santa_card", "automation_setup", "release_draft_highlights", "opening_with_laptop", "laptop_throughout"],
+    "E": ["order_ahead", "pickup_asap", "pickup_schedule", "postal_sign_and_board", "animated_santa_card", "automation_setup", "release_draft_highlights", "opening_with_laptop", "laptop_throughout"]
+  }
+}

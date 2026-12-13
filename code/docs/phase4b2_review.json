@@ -1,0 +1,876 @@
+[
+  {
+    "artifacts": {
+      "fb8092fc6a8560e5b2656e12c6e2a1026ec8efdadbce49f0e83112220ba83c57": {
+        "input_kind": "prepared_still"
+      }
+    },
+    "cues": [
+      "provider_and_model_dimensions",
+      "ai_token_dashboard"
+    ],
+    "observation": {
+      "facts": [
+        {
+          "kind": "visible_text",
+          "literal_text": "Trace changes by provider and model.",
+          "scope": "full_still",
+          "source": {
+            "artifact_sha256": "fb8092fc6a8560e5b2656e12c6e2a1026ec8efdadbce49f0e83112220ba83c57",
+            "input_kind": "prepared_still"
+          },
+          "status": "observed",
+          "value": "The Ramp subheading names provider and model as the AI spend tracing dimensions"
+        },
+        {
+          "kind": "composition",
+          "scope": "full_still",
+          "source": {
+            "artifact_sha256": "fb8092fc6a8560e5b2656e12c6e2a1026ec8efdadbce49f0e83112220ba83c57",
+            "input_kind": "prepared_still"
+          },
+          "status": "observed",
+          "value": "A white AI token spend dashboard sits below the headline with a Cursor card and output-token count"
+        }
+      ],
+      "observer": {
+        "method": "manual",
+        "name": "Phase 4B.2 direct source review",
+        "version": "1"
+      },
+      "schema": "campaign-creative-observation/1",
+      "subject": {
+        "key": "1b936c567dd0fba0adf94f474dc6971395419a14a59055c32b7db3aab809ac9e",
+        "kind": "media_view"
+      }
+    },
+    "original_size": [
+      480,
+      600
+    ],
+    "view": {
+      "asset_sha256": "a4d3551494c54f0db28d09441429f55cd8dd47d4da786a878d9c89125c7fbd53",
+      "crop_pixels": null,
+      "extraction": {
+        "crop_rounding": "floor_bottom_edge",
+        "decoder": "Pillow",
+        "orientation": "exif_transposed",
+        "output": "png_rgb_or_rgba",
+        "version": "12.1.1"
+      },
+      "modality": "image",
+      "observed_intervals_ms": null,
+      "schema": "campaign-media-view/2"
+    }
+  },
+  {
+    "artifacts": {
+      "8380236da889566579bf99bd1f30cccc0bb119aafa42af01b071c0626657f505": {
+        "input_kind": "prepared_still"
+      }
+    },
+    "cues": [
+      "ownership_text",
+      "model_bar"
+    ],
+    "observation": {
+      "facts": [
+        {
+          "kind": "visible_text",
+          "literal_text": "See spend by team, project or key where available.",
+          "scope": "full_still",
+          "source": {
+            "artifact_sha256": "8380236da889566579bf99bd1f30cccc0bb119aafa42af01b071c0626657f505",
+            "input_kind": "prepared_still"
+          },
+          "status": "observed",
+          "value": "The Ramp subheading mentions team, project and key-level spend visibility"
+        },
+        {
+          "kind": "visible_text",
+          "literal_text": "Claude Opus 4.6",
+          "scope": "full_still",
+          "source": {
+            "artifact_sha256": "8380236da889566579bf99bd1f30cccc0bb119aafa42af01b071c0626657f505",
+            "input_kind": "prepared_still"
+          },
+          "status": "observed",
+          "value": "The single visible spend bar is labeled with a model name"
+        }
+      ],
+      "observer": {
+        "method": "manual",
+        "name": "Phase 4B.2 direct source review",
+        "version": "1"
+      },
+      "schema": "campaign-creative-observation/1",
+      "subject": {
+        "key": "d7e89a59905b81450a76a1078defd0579e90b661fef3fd4a5ee48ffa2b2906f9",
+        "kind": "media_view"
+      }
+    },
+    "original_size": [
+      480,
+      600
+    ],
+    "view": {
+      "asset_sha256": "f8e86ffa7faf2ddccf268ec497521a7b6d40e9245ce1b2f4d88befaac126c79d",
+      "crop_pixels": null,
+      "extraction": {
+        "crop_rounding": "floor_bottom_edge",
+        "decoder": "Pillow",
+        "orientation": "exif_transposed",
+        "output": "png_rgb_or_rgba",
+        "version": "12.1.1"
+      },
+      "modality": "image",
+      "observed_intervals_ms": null,
+      "schema": "campaign-media-view/2"
+    }
+  },
+  {
+    "artifacts": {
+      "470a11a88ffbda419f2397dfda298c750625f229f633aeb883a42e415d8120de": {
+        "input_kind": "prepared_still"
+      }
+    },
+    "cues": [
+      "no_other_store_address",
+      "parlour_storefront"
+    ],
+    "observation": {
+      "facts": [
+        {
+          "kind": "visible_detail",
+          "scope": "still_crop",
+          "source": {
+            "artifact_sha256": "470a11a88ffbda419f2397dfda298c750625f229f633aeb883a42e415d8120de",
+            "input_kind": "prepared_still"
+          },
+          "status": "absent_in_reviewed_view",
+          "uncertainty": "Review covers the exact signed crop at supplied resolution. The full-frame address is beneath its lower edge.",
+          "value": "No other store address is legible in the top 480 ? 456-pixel render"
+        },
+        {
+          "kind": "composition",
+          "scope": "still_crop",
+          "source": {
+            "artifact_sha256": "470a11a88ffbda419f2397dfda298c750625f229f633aeb883a42e415d8120de",
+            "input_kind": "prepared_still"
+          },
+          "status": "observed",
+          "value": "Amul storefront above the flavour headline with orange chairs behind glass"
+        }
+      ],
+      "observer": {
+        "method": "manual",
+        "name": "Phase 4B.2 direct source review",
+        "version": "1"
+      },
+      "schema": "campaign-creative-observation/1",
+      "subject": {
+        "key": "772a9dc0e0baba2c5e53eb58d91c917626862e4498427bc6854060c6adb2f297",
+        "kind": "media_view"
+      }
+    },
+    "original_size": [
+      480,
+      600
+    ],
+    "view": {
+      "asset_sha256": "2ac05aa5357c7cbc24c51e39e489ca95f87fa4299b39242773f5fce6fa94cf84",
+      "crop_pixels": [
+        0,
+        0,
+        480,
+        456
+      ],
+      "extraction": {
+        "crop_rounding": "floor_bottom_edge",
+        "decoder": "Pillow",
+        "orientation": "exif_transposed",
+        "output": "png_rgb_or_rgba",
+        "version": "12.1.1"
+      },
+      "modality": "image",
+      "observed_intervals_ms": null,
+      "schema": "campaign-media-view/2"
+    }
+  },
+  {
+    "artifacts": {
+      "2555e2186622d2c45f140482e3ad5b78b670dd2464dc7a7d573b5b2cf5fc26e4": {
+        "input_kind": "prepared_still"
+      }
+    },
+    "cues": [
+      "different_store_address",
+      "parlour_brand"
+    ],
+    "observation": {
+      "facts": [
+        {
+          "kind": "visible_text",
+          "literal_text": "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO\nWALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136",
+          "scope": "full_still",
+          "source": {
+            "artifact_sha256": "2555e2186622d2c45f140482e3ad5b78b670dd2464dc7a7d573b5b2cf5fc26e4",
+            "input_kind": "prepared_still"
+          },
+          "status": "observed",
+          "value": "The footer identifies Waluj Mahanagar, Sambhajinagar, Maharashtra 431136"
+        },
+        {
+          "kind": "visible_text",
+          "literal_text": "Amul",
+          "scope": "full_still",
+          "source": {
+            "artifact_sha256": "2555e2186622d2c45f140482e3ad5b78b670dd2464dc7a7d573b5b2cf5fc26e4",
+            "input_kind": "prepared_still"
+          },
+          "status": "observed",
+          "value": "Amul branding and an ice-cream parlour marker sit above the store image"
+        }
+      ],
+      "observer": {
+        "method": "manual",
+        "name": "Phase 4B.2 direct source review",
+        "version": "1"
+      },
+      "schema": "campaign-creative-observation/1",
+      "subject": {
+        "key": "c88c9984b35c221ddb500767a5297a041398e73e9ebf2854c861bbfafd5306e2",
+        "kind": "media_view"
+      }
+    },
+    "original_size": [
+      480,
+      600
+    ],
+    "view": {
+      "asset_sha256": "2ac05aa5357c7cbc24c51e39e489ca95f87fa4299b39242773f5fce6fa94cf84",
+      "crop_pixels": null,
+      "extraction": {
+        "crop_rounding": "floor_bottom_edge",
+        "decoder": "Pillow",
+        "orientation": "exif_transposed",
+        "output": "png_rgb_or_rgba",
+        "version": "12.1.1"
+      },
+      "modality": "image",
+      "observed_intervals_ms": null,
+      "schema": "campaign-media-view/2"
+    }
+  },
+  {
+    "artifacts": {
+      "811600ae1ff81e6a2f2898aed70525827b77ff8be5f4871ee0a84dca30fc2a65": {
+        "input_kind": "frame",
+        "point": {
+          "origin_pts": 0,
+          "pts": 49152,
+          "time_base": "1/15360"
+        }
+      },
+      "92d711c1e90fa6743c15e71f06ae8749b3d5f06630caeab1d6c9560063bd1c00": {
+        "input_kind": "frame",
+        "point": {
+          "origin_pts": 0,
+          "pts": 77312,
+          "time_base": "1/15360"
+        }
+      },
+      "98937a86adcc4adf622c01f858fd77b0f3fca4685bfdcaabdf1fcd6de59c56f1": {
+        "input_kind": "frame",
+        "point": {
+          "origin_pts": 0,
+          "pts": 109056,
+          "time_base": "1/15360"
+        }
+      }
+    },
+    "cues": [
+      "order_ahead",
+      "pickup_asap",
+      "pickup_schedule",
+      "on_screen_music_caption"
+    ],
+    "observation": {
+      "facts": [
+        {
+          "kind": "visible_text",
+          "literal_text": "Order ahead in the app",
+          "point": {
+            "origin_pts": 0,
+            "pts": 49152,
+            "time_base": "1/15360"
+          },
+          "scope": "sampled_frames",
+          "source": {
+            "artifact_sha256": "811600ae1ff81e6a2f2898aed70525827b77ff8be5f4871ee0a84dca30fc2a65",
+            "input_kind": "frame"
+          },
+          "status": "observed",
+          "value": "English order-ahead overlay over a hand holding a phone"
+        },
+        {
+          "kind": "visible_text",
+          "literal_text": "ASAP in 3-6 mins",
+          "point": {
+            "origin_pts": 0,
+            "pts": 77312,
+            "time_base": "1/15360"
+          },
+          "scope": "sampled_frames",
+          "source": {
+            "artifact_sha256": "92d711c1e90fa6743c15e71f06ae8749b3d5f06630caeab1d6c9560063bd1c00",
+            "input_kind": "frame"
+          },
+          "status": "observed",
+          "value": "The depicted pickup control offers an ASAP window"
+        },
+        {
+          "kind": "visible_text",
+          "literal_text": "11:10-11:15",
+          "point": {
+            "origin_pts": 0,
+            "pts": 109056,
+            "time_base": "1/15360"
+          },
+          "scope": "sampled_frames",
+          "source": {
+            "artifact_sha256": "98937a86adcc4adf622c01f858fd77b0f3fca4685bfdcaabdf1fcd6de59c56f1",
+            "input_kind": "frame"
+          },
+          "status": "observed",
+          "value": "The depicted pickup menu changes to highlight a scheduled option"
+        },
+        {
+          "kind": "visible_text",
+          "literal_text": "[FUNKY MUSIC]",
+          "point": {
+            "origin_pts": 0,
+            "pts": 49152,
+            "time_base": "1/15360"
+          },
+          "scope": "sampled_frames",
+          "source": {
+            "artifact_sha256": "811600ae1ff81e6a2f2898aed70525827b77ff8be5f4871ee0a84dca30fc2a65",
+            "input_kind": "frame"
+          },
+          "status": "observed",
+          "value": "The picture includes a caption describing music"
+        }
+      ],
+      "observer": {
+        "method": "manual",
+        "name": "Phase 4B.2 direct source review",
+        "version": "1"
+      },
+      "schema": "campaign-creative-observation/1",
+      "subject": {
+        "key": "5c9738a29fabb8e7766ce65f7a55772dccb96dbca90456e71b275ab00e093dcf",
+        "kind": "media_view"
+      }
+    },
+    "view": {
+      "asset_sha256": "08d02f11cb52ac9dce6da9fce9ba23812b932fb6633b96cbd634d91009188d23",
+      "crop_pixels": null,
+      "extraction": {
+        "decoder": "FFmpeg",
+        "executable_sha256": "5508c650fecc7881ff73a3d6ef50ea2229bc8df2d59fdae62e31b2f18b2fdfa4",
+        "output": "png_rgb24",
+        "reported_boundary_ms": [
+          0,
+          3000,
+          3201,
+          4000,
+          7102,
+          7800,
+          10005
+        ],
+        "sampling": "in-range endpoints, quartiles, first second and adjacent reported-boundary frames v1",
+        "timeline_origin": "first_presented_video_frame",
+        "version": "ffmpeg version 21.7.0-9c087b133d Copyright (c) 2000-2024 the FFmpeg developers",
+        "video_stream": "0:v:0"
+      },
+      "modality": "video",
+      "observed_intervals_ms": [
+        [
+          0,
+          10005
+        ]
+      ],
+      "schema": "campaign-media-view/2"
+    }
+  },
+  {
+    "artifacts": {
+      "44f929d4cc48332deb8c9ce0ecbeb8159b3c818fa5729460df6e08d9a92d9b16": {
+        "input_kind": "frame",
+        "point": {
+          "origin_pts": 0,
+          "pts": 38912,
+          "time_base": "1/12800"
+        }
+      }
+    },
+    "cues": [
+      "postal_sign_and_board",
+      "gift_message",
+      "booth_sign"
+    ],
+    "observation": {
+      "facts": [
+        {
+          "kind": "scene",
+          "point": {
+            "origin_pts": 0,
+            "pts": 38912,
+            "time_base": "1/12800"
+          },
+          "scope": "sampled_frames",
+          "source": {
+            "artifact_sha256": "44f929d4cc48332deb8c9ce0ecbeb8159b3c818fa5729460df6e08d9a92d9b16",
+            "input_kind": "frame"
+          },
+          "status": "observed",
+          "value": "A presenter holds a purple gift message board beneath the physical Postal Service sign"
+        },
+        {
+          "kind": "visible_text",
+          "literal_text": "Send a free gift secretly",
+          "point": {
+            "origin_pts": 0,
+            "pts": 38912,
+            "time_base": "1/12800"
+          },
+          "scope": "sampled_frames",
+          "source": {
+            "artifact_sha256": "44f929d4cc48332deb8c9ce0ecbeb8159b3c818fa5729460df6e08d9a92d9b16",
+            "input_kind": "frame"
+          },
+          "status": "observed",
+          "value": "English message on the purple board"
+        },
+        {
+          "kind": "visible_text",
+          "literal_text": "Postal Service",
+          "point": {
+            "origin_pts": 0,
+            "pts": 38912,
+            "time_base": "1/12800"
+          },
+          "scope": "sampled_frames",
+          "source": {
+            "artifact_sha256": "44f929d4cc48332deb8c9ce0ecbeb8159b3c818fa5729460df6e08d9a92d9b16",
+            "input_kind": "frame"
+          },
+          "status": "observed",
+          "value": "Physical sign above the booth opening"
+        }
+      ],
+      "observer": {
+        "method": "manual",
+        "name": "Phase 4B.2 direct source review",
+        "version": "1"
+      },
+      "schema": "campaign-creative-observation/1",
+      "subject": {
+        "key": "0e5e8398c27ce1dc70c163932197cf09d052babc33fbc5a5b1dabc33d08e29e8",
+        "kind": "media_view"
+      }
+    },
+    "view": {
+      "asset_sha256": "e47e8774b9d1cbdabbbac1aae158265b39e4bcfcf1b9834c13ca4d5617160b8f",
+      "crop_pixels": null,
+      "extraction": {
+        "decoder": "FFmpeg",
+        "executable_sha256": "5508c650fecc7881ff73a3d6ef50ea2229bc8df2d59fdae62e31b2f18b2fdfa4",
+        "output": "png_rgb24",
+        "reported_boundary_ms": [
+          0,
+          1500,
+          3300,
+          4800,
+          6059
+        ],
+        "sampling": "in-range endpoints, quartiles, first second and adjacent reported-boundary frames v1",
+        "timeline_origin": "first_presented_video_frame",
+        "version": "ffmpeg version 21.7.0-9c087b133d Copyright (c) 2000-2024 the FFmpeg developers",
+        "video_stream": "0:v:0"
+      },
+      "modality": "video",
+      "observed_intervals_ms": [
+        [
+          0,
+          6059
+        ]
+      ],
+      "schema": "campaign-media-view/2"
+    }
+  },
+  {
+    "artifacts": {
+      "0f208dc3891e03ea92f3716ff3e1435044383fc7f8a93c04929cf004a8ba8824": {
+        "duration_ms": 10000.0,
+        "input_kind": "original_video"
+      },
+      "3e4a82ca6c03041b1b790aaeb2c851290f09aaa26e9c81cc759d9d03562f7584": {
+        "input_kind": "frame",
+        "point": {
+          "origin_pts": 0,
+          "pts": 64512,
+          "time_base": "1/12800"
+        }
+      }
+    },
+    "cues": [
+      "animated_santa_card",
+      "gift_card_copy"
+    ],
+    "observation": {
+      "facts": [
+        {
+          "interval_ms": [
+            0,
+            10000
+          ],
+          "kind": "scene",
+          "scope": "continuous_video",
+          "source": {
+            "artifact_sha256": "0f208dc3891e03ea92f3716ff3e1435044383fc7f8a93c04929cf004a8ba8824",
+            "input_kind": "original_video"
+          },
+          "status": "observed",
+          "value": "A purple graphic and an animated shushing Santa fill the decoded window without a physical booth or presenter"
+        },
+        {
+          "kind": "visible_text",
+          "literal_text": "Send a free gift secretly to someone special.",
+          "point": {
+            "origin_pts": 0,
+            "pts": 64512,
+            "time_base": "1/12800"
+          },
+          "scope": "sampled_frames",
+          "source": {
+            "artifact_sha256": "3e4a82ca6c03041b1b790aaeb2c851290f09aaa26e9c81cc759d9d03562f7584",
+            "input_kind": "frame"
+          },
+          "status": "observed",
+          "value": "English message above the animated Santa"
+        }
+      ],
+      "observer": {
+        "method": "manual",
+        "name": "Phase 4B.2 direct source review",
+        "version": "1"
+      },
+      "schema": "campaign-creative-observation/1",
+      "subject": {
+        "key": "529f432c0e2107d193aba7aea7d01ca90b91d5f3ff804409f4f61e1354979784",
+        "kind": "media_view"
+      }
+    },
+    "view": {
+      "asset_sha256": "0f208dc3891e03ea92f3716ff3e1435044383fc7f8a93c04929cf004a8ba8824",
+      "crop_pixels": null,
+      "extraction": {
+        "decoder": "FFmpeg",
+        "executable_sha256": "5508c650fecc7881ff73a3d6ef50ea2229bc8df2d59fdae62e31b2f18b2fdfa4",
+        "output": "png_rgb24",
+        "reported_boundary_ms": [
+          0,
+          1200,
+          4000,
+          10005
+        ],
+        "sampling": "in-range endpoints, quartiles, first second and adjacent reported-boundary frames v1",
+        "timeline_origin": "first_presented_video_frame",
+        "version": "ffmpeg version 21.7.0-9c087b133d Copyright (c) 2000-2024 the FFmpeg developers",
+        "video_stream": "0:v:0"
+      },
+      "modality": "video",
+      "observed_intervals_ms": [
+        [
+          0,
+          10005
+        ]
+      ],
+      "schema": "campaign-media-view/2"
+    }
+  },
+  {
+    "artifacts": {
+      "2745ef35fe8eeb17820b15e7017f0b6f5f4b01a9beb278480bc79da7f706ce20": {
+        "input_kind": "frame",
+        "point": {
+          "origin_pts": 0,
+          "pts": 68608,
+          "time_base": "1/15360"
+        }
+      },
+      "5e0c05a82654b7e849ee608daa722e14d84a08e5d118cfaf3e4f3580008ce6d0": {
+        "duration_ms": 11966.666666666666,
+        "input_kind": "original_video"
+      }
+    },
+    "cues": [
+      "automation_setup",
+      "setup_without_output"
+    ],
+    "observation": {
+      "facts": [
+        {
+          "kind": "visible_text",
+          "literal_text": "Trigger",
+          "point": {
+            "origin_pts": 0,
+            "pts": 68608,
+            "time_base": "1/15360"
+          },
+          "scope": "sampled_frames",
+          "source": {
+            "artifact_sha256": "2745ef35fe8eeb17820b15e7017f0b6f5f4b01a9beb278480bc79da7f706ce20",
+            "input_kind": "frame"
+          },
+          "status": "observed",
+          "value": "New automation dialog with Trigger, Time of day and Day of week fields"
+        },
+        {
+          "interval_ms": [
+            2700,
+            6200
+          ],
+          "kind": "scene",
+          "scope": "continuous_video",
+          "source": {
+            "artifact_sha256": "5e0c05a82654b7e849ee608daa722e14d84a08e5d118cfaf3e4f3580008ce6d0",
+            "input_kind": "original_video"
+          },
+          "status": "observed",
+          "value": "The window shows the automation control and setup modal through its closing transition. A generated draft with Highlights is absent"
+        }
+      ],
+      "observer": {
+        "method": "manual",
+        "name": "Phase 4B.2 direct source review",
+        "version": "1"
+      },
+      "schema": "campaign-creative-observation/1",
+      "subject": {
+        "key": "4b8e4cee833b6e8e91eefe1e49498e9e603eaa57d01e5e9885fd6c9917ce7f2a",
+        "kind": "media_view"
+      }
+    },
+    "view": {
+      "asset_sha256": "5e0c05a82654b7e849ee608daa722e14d84a08e5d118cfaf3e4f3580008ce6d0",
+      "crop_pixels": null,
+      "extraction": {
+        "decoder": "FFmpeg",
+        "executable_sha256": "5508c650fecc7881ff73a3d6ef50ea2229bc8df2d59fdae62e31b2f18b2fdfa4",
+        "output": "png_rgb24",
+        "reported_boundary_ms": [
+          2700,
+          3819,
+          5184,
+          6200
+        ],
+        "sampling": "in-range endpoints, quartiles, first second and adjacent reported-boundary frames v1",
+        "timeline_origin": "first_presented_video_frame",
+        "version": "ffmpeg version 21.7.0-9c087b133d Copyright (c) 2000-2024 the FFmpeg developers",
+        "video_stream": "0:v:0"
+      },
+      "modality": "video",
+      "observed_intervals_ms": [
+        [
+          2700,
+          6200
+        ]
+      ],
+      "schema": "campaign-media-view/2"
+    }
+  },
+  {
+    "artifacts": {
+      "5e0c05a82654b7e849ee608daa722e14d84a08e5d118cfaf3e4f3580008ce6d0": {
+        "duration_ms": 11966.666666666666,
+        "input_kind": "original_video"
+      },
+      "93e8c7927421d7e1c284eaadc7cbe7248e36079c5f7bd0a231aec0310a245d0b": {
+        "input_kind": "frame",
+        "point": {
+          "origin_pts": 0,
+          "pts": 164864,
+          "time_base": "1/15360"
+        }
+      }
+    },
+    "cues": [
+      "release_draft_highlights",
+      "output_without_setup"
+    ],
+    "observation": {
+      "facts": [
+        {
+          "kind": "visible_text",
+          "literal_text": "Highlights",
+          "point": {
+            "origin_pts": 0,
+            "pts": 164864,
+            "time_base": "1/15360"
+          },
+          "scope": "sampled_frames",
+          "source": {
+            "artifact_sha256": "93e8c7927421d7e1c284eaadc7cbe7248e36079c5f7bd0a231aec0310a245d0b",
+            "input_kind": "frame"
+          },
+          "status": "observed",
+          "value": "Generated Release notes draft with a readable Highlights heading"
+        },
+        {
+          "interval_ms": [
+            8700,
+            11600
+          ],
+          "kind": "scene",
+          "scope": "continuous_video",
+          "source": {
+            "artifact_sha256": "5e0c05a82654b7e849ee608daa722e14d84a08e5d118cfaf3e4f3580008ce6d0",
+            "input_kind": "original_video"
+          },
+          "status": "observed",
+          "value": "The window shows the workflow output pane and generated draft. The automation setup dialog is absent"
+        }
+      ],
+      "observer": {
+        "method": "manual",
+        "name": "Phase 4B.2 direct source review",
+        "version": "1"
+      },
+      "schema": "campaign-creative-observation/1",
+      "subject": {
+        "key": "38c1127c5ec3edc883417ee140f9029ded2f7e31893d62b8cf983007db99cc70",
+        "kind": "media_view"
+      }
+    },
+    "view": {
+      "asset_sha256": "5e0c05a82654b7e849ee608daa722e14d84a08e5d118cfaf3e4f3580008ce6d0",
+      "crop_pixels": null,
+      "extraction": {
+        "decoder": "FFmpeg",
+        "executable_sha256": "5508c650fecc7881ff73a3d6ef50ea2229bc8df2d59fdae62e31b2f18b2fdfa4",
+        "output": "png_rgb24",
+        "reported_boundary_ms": [
+          8700,
+          9627,
+          10758,
+          11600
+        ],
+        "sampling": "in-range endpoints, quartiles, first second and adjacent reported-boundary frames v1",
+        "timeline_origin": "first_presented_video_frame",
+        "version": "ffmpeg version 21.7.0-9c087b133d Copyright (c) 2000-2024 the FFmpeg developers",
+        "video_stream": "0:v:0"
+      },
+      "modality": "video",
+      "observed_intervals_ms": [
+        [
+          8700,
+          11600
+        ]
+      ],
+      "schema": "campaign-media-view/2"
+    }
+  },
+  {
+    "artifacts": {
+      "10992cfb1827925cf34289d6e01a79e6822657451ac396ec366e75e441a21367": {
+        "duration_ms": 26359.609609609608,
+        "input_kind": "original_video"
+      },
+      "3be3f168d530311d67ddf7475b0c2e139b53a154b71723632e9cb79a8bceaf9b": {
+        "input_kind": "frame",
+        "point": {
+          "origin_pts": 0,
+          "pts": 0,
+          "time_base": "1/11988"
+        }
+      }
+    },
+    "cues": [
+      "opening_with_laptop",
+      "laptop_throughout"
+    ],
+    "observation": {
+      "facts": [
+        {
+          "kind": "composition",
+          "point": {
+            "origin_pts": 0,
+            "pts": 0,
+            "time_base": "1/11988"
+          },
+          "scope": "sampled_frames",
+          "source": {
+            "artifact_sha256": "3be3f168d530311d67ddf7475b0c2e139b53a154b71723632e9cb79a8bceaf9b",
+            "input_kind": "frame"
+          },
+          "status": "observed",
+          "value": "Presenter in a dark top behind an open laptop at a table"
+        },
+        {
+          "interval_ms": [
+            0,
+            3000
+          ],
+          "kind": "scene",
+          "scope": "continuous_video",
+          "source": {
+            "artifact_sha256": "10992cfb1827925cf34289d6e01a79e6822657451ac396ec366e75e441a21367",
+            "input_kind": "original_video"
+          },
+          "status": "observed",
+          "value": "The open laptop stays visible in front of the presenter throughout the reviewed opening"
+        }
+      ],
+      "observer": {
+        "method": "manual",
+        "name": "Phase 4B.2 direct source review",
+        "version": "1"
+      },
+      "schema": "campaign-creative-observation/1",
+      "subject": {
+        "key": "3adbdf3112b32c4d1d7ce730d0fc6b9270fd28e0bc0c861576b8253fc6f32e42",
+        "kind": "media_view"
+      }
+    },
+    "view": {
+      "asset_sha256": "10992cfb1827925cf34289d6e01a79e6822657451ac396ec366e75e441a21367",
+      "crop_pixels": null,
+      "extraction": {
+        "decoder": "FFmpeg",
+        "executable_sha256": "5508c650fecc7881ff73a3d6ef50ea2229bc8df2d59fdae62e31b2f18b2fdfa4",
+        "output": "png_rgb24",
+        "reported_boundary_ms": [
+          0,
+          960,
+          2131,
+          3000
+        ],
+        "sampling": "in-range endpoints, quartiles, first second and adjacent reported-boundary frames v1",
+        "timeline_origin": "first_presented_video_frame",
+        "version": "ffmpeg version 21.7.0-9c087b133d Copyright (c) 2000-2024 the FFmpeg developers",
+        "video_stream": "0:v:0"
+      },
+      "modality": "video",
+      "observed_intervals_ms": [
+        [
+          0,
+          3000
+        ]
+      ],
+      "schema": "campaign-media-view/2"
+    }
+  }
+]

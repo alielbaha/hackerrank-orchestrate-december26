@@ -653,7 +653,7 @@ def run(dataset, prior_dir, output, executable):
     checked = set()
     for row in rows:
         cid = row["case_id"]
-        _, trace = solve(row, dataset)
+        _, trace = solve(row, dataset, reviewed_media=False)
         summary, = [event for event in trace if event["step"] == "obligations"]
         open_entries = [entry for entry in summary["entries"] if not entry["resolved"]]
         if old_open.get(cid, set()) != case_labels(summary["entries"]):

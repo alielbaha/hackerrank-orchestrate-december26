@@ -25,7 +25,7 @@ class Phase4BCatalog(unittest.TestCase):
 
     def inspect(self, cid):
         row = self.rows[cid]
-        _, trace = solve(row)
+        _, trace = solve(row, reviewed_media=False)
         obligations, = [event["entries"] for event in trace if event["step"] == "obligations"]
         return row, trace, [entry for entry in obligations if not entry["resolved"]]
 

@@ -7,6 +7,7 @@ import re
 from evidence import measurement_signature
 from metrics import report_status
 from requirements import Obligation, ObligationImpact, ReportDefinition, ReportStage, Resolution, exact, number
+from reviewed_media import PICKUP, media_gate
 
 
 PLACEMENT = "placement authorization or render window"
@@ -131,14 +132,18 @@ def observed_video(source, item):
     return bounds, tuple(refs)
 
 
-def authorization(source, req, items, signed_condition):
+def authorization(source, req, items, signed_condition, *, reviewed_media=True):
     question = req.question
     material = MATERIAL_CREATIVE.search(question)
     explicit = re.search(r"\bplacement approval requires the shipped creative to use ([^.]+)", question, re.I)
     copy_only = explicit and re.fullmatch(r"first (\w+) (\w+) walkthrough copy", explicit[1], re.I)
     crop = re.search(r"\bdisplay only the top (\d+(?:\.\d+)?)% of the image\b", question, re.I)
     crop_locked = re.search(r"\bimage must run in full because production is locked\b", question, re.I)
-    attached_scopes = {item.key[0] for item in items if signed_condition(item.limit)}
+    def protected_condition(item):
+        return signed_condition(item.limit) or (reviewed_media and item.limit and
+                                                PICKUP in (item.limit["reason"] or "").casefold())
+
+    attached_scopes = {item.key[0] for item in items if protected_condition(item)}
     # A specific signed test quote can also restrict which rollout and PDF it attaches to.
     rollout_only = [item for item in items if item.limit and re.search(
         r"\bboth slots attach to this general pdf\b|\bthe existing booth cut remains approved for rollout\b",
@@ -149,7 +154,7 @@ def authorization(source, req, items, signed_condition):
         limit = item.limit
         text = (limit["reason"] or "") if limit else ""
         lower = text.casefold()
-        protected = signed_condition(limit)
+        protected = protected_condition(item)
         will_check = protected or (material and (not attached_scopes or item.key[0] in attached_scopes))
         video = ".mp4" in (item.ad["media_path"] or "").casefold()
         check_video = video and (will_check or VIDEO_CHECK.search(question) or VIDEO_CHECK.search(text))
@@ -163,6 +168,9 @@ def authorization(source, req, items, signed_condition):
         refs = (limit["limit_id"],) if protected or item in rollout_only else (req.case_id,)
         status = Resolution.UNRESOLVED
         detail = text if protected else explicit[1] if explicit else question
+        crop_percent = exact(crop[1]) if crop else Fraction(100) if crop_locked else None
+        crop_percent = crop_percent if crop_percent is not None and 0 < crop_percent <= 100 else None
+        media_result = None
         gates = [gate for gate in req.eligibility_gates if gate.name == "creative clearance"
                  and gate.applies(*item.key) and gate.reported_on <= req.cutoff]
         language_rule = re.search(r"\b(?:only the|requires the offer explanation in) (english|telugu) body copy\b", lower)
@@ -207,16 +215,22 @@ def authorization(source, req, items, signed_condition):
             refs += segment_refs
         elif check_video and not bounds:
             status = Resolution.UNAVAILABLE
+        elif reviewed_media:
+            media_result = media_gate(source, item, lower, bounds, segment_refs, crop_percent)
+            if media_result:
+                status, detail = media_result.status, media_result.detail
+                refs += media_result.refs
         item.authorization = status
-        crop_percent = exact(crop[1]) if crop else Fraction(100) if crop_locked else None
-        crop_percent = crop_percent if crop_percent is not None and 0 < crop_percent <= 100 else None
         render = {"visible_top_fraction": number(crop_percent / 100), "copy_and_cta_unchanged": True} if crop_percent else None
         source.record("placement_authorization", ad_id=item.key[1], scope_id=item.key[0], status=status,
                       detail=detail, source_ids=refs, required_render=render, reviewed_still=observation,
+                      reviewed_media=bool(media_result and media_result.refs),
                       catalog_condition=catalog_status == Resolution.VERIFIED and status == Resolution.VERIFIED)
         for ref in refs:
             if ref == item.key[1]:
                 source.cite(ref, f"Catalog body copy {item.ad['ad_copy']!r}. CTA {item.ad['cta']!r}.")
+            elif media_result and ref in (item.ad["media_path"] or "").splitlines():
+                source.cite(ref, detail)
         results.append((status, refs, item.key[1]))
     if not results:
         return None
@@ -243,6 +257,10 @@ def approved_cues(source, req, items, allocations):
         if observation := row["reviewed_still"]:
             recommendations.append({"ad_variant_id": item.key[1], "element": "approved still artwork",
                                     "reference": observation["detail"], "proposed_change": observation["detail"]})
+        elif row.get("reviewed_media"):
+            recommendations.append({"ad_variant_id": item.key[1], "element": "approved creative cue",
+                                    "reference": row["detail"],
+                                    "proposed_change": "Keep the verified cue in the approved render with the current caption and CTA."})
         elif row["catalog_condition"]:
             copy = item.ad["ad_copy"]
             recommendations.append({"ad_variant_id": item.key[1], "element": "approved copy and CTA",

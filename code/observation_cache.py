@@ -84,6 +84,14 @@ def valid_box(box):
             and box[0] < box[2] and box[1] < box[3])
 
 
+class ObservationFieldError(ValueError):
+    def __init__(self, path, expected, received, reason):
+        super().__init__(reason)
+        self.path = path
+        self.expected = expected
+        self.received = received
+
+
 def validate_record(record, *, view=None, prepared_artifacts=None):
     """Reject decisions, ungrounded timestamps and whole-interval claims from sampled frames."""
     fields = {"schema", "subject", "observer", "facts"}
@@ -111,7 +119,8 @@ def validate_record(record, *, view=None, prepared_artifacts=None):
         raise ValueError("Model observations require model revision, prompt, configuration and usage provenance")
     if not isinstance(facts, list) or not facts:
         raise ValueError("An observation must contain factual entries")
-    for fact in facts:
+    for ordinal, fact in enumerate(facts):
+        path = f"$.facts[{ordinal}]"
         allowed = {"kind", "status", "scope", "value", "literal_text", "box", "point", "interval_ms",
                    "uncertainty", "source"}
         if (set(fact) - allowed or not {"kind", "status", "scope", "value", "source"} <= fact.keys()
@@ -120,18 +129,22 @@ def validate_record(record, *, view=None, prepared_artifacts=None):
         if fact["value"] is not None and not isinstance(fact["value"], (str, int, float, bool)):
             raise ValueError("A fact value must be a scalar")
         if fact["status"] == "observed" and fact["value"] is None:
-            raise ValueError("A positive finding needs an observed value")
+            raise ObservationFieldError(f"{path}.value", "nonempty observed value", None,
+                                        "A positive finding needs an observed value")
         if "literal_text" in fact and (not isinstance(fact["literal_text"], str) or not fact["literal_text"].strip()):
             raise ValueError("A transcription must contain verbatim text")
         if (fact["status"] == "observed" and fact["kind"] in {"visible_text", "speech"}
                 and "literal_text" not in fact):
-            raise ValueError("Visible text or speech requires a transcription")
+            raise ObservationFieldError(f"{path}.literal_text", "nonempty verbatim transcription", None,
+                                        "Visible text or speech requires a transcription")
         if "uncertainty" in fact and (not isinstance(fact["uncertainty"], str) or not fact["uncertainty"].strip()):
             raise ValueError("Uncertainty must state the review limitation")
         if fact["status"] in {"indeterminate", "absent_in_reviewed_view"} and not fact.get("uncertainty"):
-            raise ValueError("Observation limits must accompany indeterminate or negative findings")
+            raise ObservationFieldError(f"{path}.uncertainty", "nonempty review limitation", None,
+                                        "Observation limits must accompany indeterminate or negative findings")
         if "box" in fact and not valid_box(fact["box"]):
-            raise ValueError("A box must be normalized to the supplied view")
+            raise ObservationFieldError(f"{path}.box", "four numbers in [0, 1] with left < right and top < bottom",
+                                        fact["box"], "A box must be normalized to the supplied view")
         source = fact["source"]
         if (not isinstance(source, dict) or not {"artifact_sha256", "input_kind"} <= source.keys()
                 or not DIGEST.fullmatch(source["artifact_sha256"])
@@ -159,7 +172,8 @@ def validate_record(record, *, view=None, prepared_artifacts=None):
         if fact["scope"] == "sampled_frames":
             if ("interval_ms" in fact or "point" not in fact or fact["kind"] in {"motion", "audio", "speech", "transition"}
                     or source["input_kind"] != "frame"):
-                raise ValueError("A sampled frame can establish only timestamped frame facts")
+                raise ObservationFieldError(f"{path}.kind", "still-visible detail for a sampled frame", fact["kind"],
+                                            "A sampled frame can establish only timestamped frame facts")
             instant = position(fact["point"])
             intervals = view["observed_intervals_ms"] if view else None
             if instant < 0 or (intervals and not any(start <= instant < end for start, end in intervals)):

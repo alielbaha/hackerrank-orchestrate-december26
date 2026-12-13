@@ -229,7 +229,7 @@ def group_placements(source, items, req):
     return grouped
 
 
-def placements(source, req: Requirements, *, obligations=None):
+def placements(source, req: Requirements, *, obligations=None, reviewed_media=True):
     scopes = source.scopes()
     target = set()
     items = []
@@ -294,7 +294,7 @@ def placements(source, req: Requirements, *, obligations=None):
                 item.unresolved_audit = True
     items = group_placements(source, items, req)
     if obligations is not None:
-        placement_obligation = authorization(source, req, items, signed_creative_condition)
+        placement_obligation = authorization(source, req, items, signed_creative_condition, reviewed_media=reviewed_media)
         if placement_obligation:
             obligations.append(placement_obligation)
     for item in items:

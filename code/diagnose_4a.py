@@ -202,7 +202,7 @@ def run(dataset, baseline):
             cid = row["case_id"]
             report["requests"] += 1
             try:
-                plan, trace = solve(row, dataset)
+                plan, trace = solve(row, dataset, reviewed_media=False)
                 errors = audit_scored_plan(db, row, plan, trace)
                 if errors:
                     failures[cid] = errors
