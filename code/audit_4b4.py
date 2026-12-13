@@ -3,7 +3,6 @@
 from copy import deepcopy
 from fractions import Fraction
 import json
-from pathlib import Path
 import sys
 
 from select_4b4 import OUT, ROOT, freeze

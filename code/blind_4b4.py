@@ -32,7 +32,7 @@ class BlindLedger:
 
     def __init__(self, path):
         self.path = path
-        with self.connect() as db:
+        with closing(self.connect()) as db, db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS attempts(id TEXT PRIMARY KEY, request TEXT, status TEXT, details TEXT);
                 CREATE TABLE IF NOT EXISTS cache(request TEXT PRIMARY KEY, digest TEXT, record TEXT);
@@ -105,7 +105,7 @@ def install_read_boundary(allowed_roots, allowed_files):
             p = p.decode(sys.getfilesystemencoding(), errors="surrogateescape")
         if p == os.devnull:
             return
-        path = Path(p or ".").absolute()
+        path = Path(p or ".").resolve()
         if path not in files and not any(path.is_relative_to(root) for root in roots):
             raise PermissionError("The blind worker attempted to read outside its allowlist")
 
