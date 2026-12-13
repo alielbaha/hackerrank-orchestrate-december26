@@ -12,6 +12,7 @@ from time import perf_counter, sleep
 from uuid import uuid4
 
 from observation_cache import FACT_KINDS, SCHEMA, STATUSES, ObservationFieldError, key, validate_record
+from production.media_input import MediaInput
 
 
 MODEL = "gemini-3.5-flash-lite"
@@ -149,26 +150,6 @@ class Rates:
         amount = ((input_tokens - cached) * self.input + cached * self.cached
                   + output_and_thinking * self.output) * 1000
         return int(amount.to_integral_value(rounding=ROUND_UP))
-
-
-@dataclass(frozen=True)
-class MediaInput:
-    path: Path
-    sha256: str
-    kind: str
-    point: dict | None = None
-    interval_ms: tuple[int | float, int | float] | None = None
-    clip_origin_ms: float | None = None
-    tracks: tuple[str, ...] = ()
-
-    def provenance(self):
-        fields = asdict(self)
-        fields.pop("path")
-        if self.clip_origin_ms is None:
-            fields.pop("clip_origin_ms")
-        if not self.tracks:
-            fields.pop("tracks")
-        return fields
 
 
 def provider_usage(response, rates):

@@ -5,6 +5,7 @@ from fractions import Fraction
 from functools import lru_cache
 from math import floor
 import os
+import json
 from pathlib import Path
 import re
 from struct import iter_unpack
@@ -15,7 +16,7 @@ import wave
 
 from PIL import Image
 
-from gemini_observer import MediaInput
+from production.media_input import MediaInput
 from observation_cache import digest, position
 from prepare_media import ffmpeg_run, video_timeline, write_frames
 
@@ -96,7 +97,7 @@ def _video_encoding(ffmpeg):
     return ["-c:v", "h264_mf", "-b:v", "3M", "-threads", "1"]
 
 
-def prepare_bounded_video(ffmpeg, source, timeline, bounds, target):
+def prepare_bounded_video(ffmpeg, source, timeline, bounds, target, *, include_audio=True):
     """Encode source-resolution native video with trimmed audio and verify its presentation map."""
     lo, authorized_end = bounds
     hi = min(authorized_end, timeline.duration)
@@ -113,11 +114,12 @@ def prepare_bounded_video(ffmpeg, source, timeline, bounds, target):
     end = min(origin + output_ticks * base, position(timeline.point(frames[-1])) + frames[-1].duration * base)
     target = Path(target)
     target.parent.mkdir(parents=True, exist_ok=True)
+    has_audio = include_audio and bool(timeline.audio_stream_count)
     with TemporaryDirectory(dir=target.parent) as folder:
         staged = Path(folder) / "bounded.mp4"
         video = f"trim=start_frame={frames[0].ordinal}:end_frame={frames[-1].ordinal + 1},setpts=PTS-STARTPTS"
         audio = []
-        if timeline.audio_stream_count:
+        if has_audio:
             first, last = _seconds(source_zero + origin), _seconds(source_zero + end)
             audio = ["-map", "0:a:0", "-af", f"atrim=start={first}:end={last},asetpts=PTS-{first}/TB",
                      "-c:a", "aac", "-b:a", "192k"]
@@ -131,10 +133,11 @@ def prepare_bounded_video(ffmpeg, source, timeline, bounds, target):
             if source_zero:
                 raise ValueError("Nonzero source origins require a presentation-preserving software encoder")
             length = _seconds(end - origin)
-            timed_audio = ["-af", f"atrim=start=0:end={length}"] if timeline.audio_stream_count else []
+            timed_audio = ["-map", "0:a:0?", "-af", f"atrim=start=0:end={length}",
+                           "-c:a", "aac", "-b:a", "192k"] if has_audio else []
             ffmpeg_run(ffmpeg, ["-v", "error", "-y", "-ss", _seconds(origin), "-i", str(source),
-                                "-t", length, "-map", "0:v:0", "-map", "0:a:0?", *encoding, "-pix_fmt", "yuv420p",
-                                *timed_audio, "-c:a", "aac", "-b:a", "192k", *mux])
+                                "-t", length, "-map", "0:v:0", *encoding, "-pix_fmt", "yuv420p",
+                                *timed_audio, *mux])
         decoded = video_timeline(ffmpeg, staged)
         if decoded.duration > end - origin:
             last_presentation = position(decoded.point(decoded.frames[-1]))
@@ -150,7 +153,7 @@ def prepare_bounded_video(ffmpeg, source, timeline, bounds, target):
     width, height = _dimensions(ffmpeg, target)
     if (actual != expected or decoded.frames[0].pts != 0 or decoded.duration > end - origin
             or end - origin - decoded.duration >= base or (width, height) != _dimensions(ffmpeg, source)
-            or decoded.audio_stream_count != int(bool(timeline.audio_stream_count))):
+            or decoded.audio_stream_count != int(has_audio)):
         raise ValueError("Encoded video, presentation map, or audio does not match the bounded source")
     tracks = ("video", "audio") if decoded.audio_stream_count else ("video",)
     coverage = (float(origin), float(origin + decoded.duration))
@@ -198,15 +201,56 @@ def read_ocr(frame, executable=None):
     return _run_ocr(frame, executable)
 
 
+def read_ocr_frames(frames, executable=None):
+    """Reuse one Windows OCR engine for the selected images."""
+    if executable or sys.platform != "win32" or len(frames) < 2:
+        return [read_ocr(frame, executable) for frame in frames]
+    unavailable = {"status": "unavailable", "text": ""}
+    with TemporaryDirectory(dir=Path(frames[0]).parent) as temporary:
+        folder = Path(temporary)
+        images = []
+        for index, frame in enumerate(frames):
+            path = Path(frame)
+            with Image.open(path) as bitmap:
+                scale = min(3, 2400 / max(bitmap.size))
+                if scale > 1.25:
+                    path = folder / f"ocr-{index}.png"
+                    bitmap.resize(tuple(round(n * scale) for n in bitmap.size), Image.Resampling.LANCZOS).save(path)
+            images.append(str(path.resolve()))
+        listing = folder / "inputs.json"
+        listing.write_text(json.dumps(images, ensure_ascii=False), encoding="utf-8")
+        environment = _ocr_environment()
+        environment["ORCHESTRATE_FRAME_OCR_LIST"] = str(listing.resolve())
+        try:
+            result = subprocess.run(_ocr_command(), env=environment, capture_output=True, encoding="utf-8",
+                                    errors="replace", timeout=min(150, 25 + len(frames) * 3), check=True)
+            readings = json.loads(result.stdout)
+            if len(readings) != len(frames):
+                raise ValueError("Wrong OCR receipt count")
+            return [{"status": "observed" if row["text"] else "empty", "text": row["text"].strip()}
+                    if row["ok"] else unavailable for row in readings]
+        except (OSError, subprocess.SubprocessError, TypeError, ValueError, KeyError):
+            return [unavailable] * len(frames)
+
+
+def _ocr_command():
+    source = Path(__file__).with_name("frame_ocr.ps1").read_text(encoding="utf-8")
+    return ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", source]
+
+
+def _ocr_environment():
+    names = ("SystemRoot", "SystemDrive", "WINDIR", "PATH", "TEMP", "TMP", "LOCALAPPDATA", "USERPROFILE",
+             "APPDATA", "ProgramData")
+    return {name: os.environ[name] for name in names if name in os.environ}
+
+
 def _run_ocr(frame, executable):
     arguments = {}
     if executable:
         command = [str(executable), str(frame), "stdout", "--psm", "11"]
     elif sys.platform == "win32":
-        source = Path(__file__).with_name("frame_ocr.ps1").read_text(encoding="utf-8")
-        command = ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", source]
-        environment = {name: os.environ[name] for name in ("SystemRoot", "SystemDrive", "WINDIR", "PATH", "TEMP",
-                       "TMP", "LOCALAPPDATA", "USERPROFILE", "APPDATA", "ProgramData") if name in os.environ}
+        command = _ocr_command()
+        environment = _ocr_environment()
         environment["ORCHESTRATE_FRAME_OCR_PATH"] = str(frame.resolve())
         arguments["env"] = environment
     else:

@@ -9,7 +9,8 @@ from time import perf_counter
 from evidence import DATASET
 from gemini_observer import (MODEL, PILOT_LIMIT, GeminiObserver, GoogleTransport, InvalidObservation, MediaInput,
                              ObserverError, PilotLedger, ProviderError, Rates)
-from main import read_requests, solve
+from main import read_requests
+from historical import solve
 from observation_cache import ObservationCache, digest, key, write_json
 from prepare_media import ffmpeg_run, video_timeline
 
