@@ -8,7 +8,8 @@ from unittest.mock import patch
 from evaluation.main import attach
 from evaluation.semantic import audit_scored_plan
 from evidence import DATASET
-from main import read_requests, solve
+from main import read_requests
+from historical import solve
 from pilot_4b2 import CASES
 from reviewed_media import reviewed_rows
 

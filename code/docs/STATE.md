@@ -1,4 +1,28 @@
-# Phase 4B.3 · Native video with independent verification selected
+# Phase 4B.7 · Luna high-only hybrid, expansion held
+
+**NO-GO for fresh blind evaluation, full scored execution, and final submission.** The high-only hybrid reached 15/43 authorizations, 5/20 exact allocations, 18/24 critical facts and 9/12 precise timings in its first cold run. It had zero false clearances, zero unsupported funding and zero numerical violations. The repeat hit HTTP 429 and yielded no usable authorizations. The previously false sizing-only clearance was withheld in the targeted and cold arms. [Phase 4B.7 report](phase4b7.md)
+
+The production runtime uses the official Responses SDK with Luna high for reasoning and image verification, and Gemini for bounded native audio and video. All 143 regressions and 19 copied-runtime tests passed. The runner, evaluator, clean stage and usage reports remain usable. The benchmark receipts were sealed before scoring. The 35 reserved views, locked holdout and original dataset were preserved. The full scored run and final artifacts remain deferred.
+
+## Phase 4B.6 · Production path verified locally, expansion held
+
+**NO-GO for fresh blind evaluation, full scored execution, and final submission.** The cold live run on the 22 already authorized views reached 12/43 authorizations and 4/20 exact allocations. Corrected binding and independent semantic review on its sealed observations reached 19/43 and 8/20, with 19/24 decisive visual facts and 9/12 precise temporal localizations. The measured run had zero unsupported funded placements and zero hard constraint violations. One unfunded candidate received an incorrect creative clearance. [Phase 4B.6 report](phase4b6.md)
+
+The production CLI, independent evaluator, trace and usage reporting, and runtime staging are implemented. A fresh environment and copied runtime produced and evaluated the synthetic release fixture. All 135 regressions passed. The 35 reserved views, locked holdout and original dataset were preserved. No full scored run or final submission artifacts were produced.
+
+## Phase 4B.5 · Condition handoff verified, expansion held
+
+**Continue targeted development. Keep all 35 reserved views sealed.** The frozen, replay and raw-fact oracle arms each matched 0/43 creative authorizations. The scoped-condition and eligibility oracles each matched 43/43 authorizations and all 20 fully adjudicable allocations. The bottleneck is converting scoped source observations into verified conditions. [Phase 4B.5 report](phase4b5.md)
+
+The revised development replay matched 13/43 authorizations and funded seven exact plans out of 20, for $925. It held 13 complete cases and all three incomplete cases. The final run had zero unsupported funded placements and zero numerical violations. Targeted evidence raised visual recall to 18/24 and exact localization to 10/12. A permission-logic defect caused an intermediate false allocation and was corrected in the generic evaluator. Sealed evidence was rescored after correction. The 124-test suite and independent 500-request numerical audit passed, and the original ten pilot allocations reproduced. Keep the locked holdout blind and leave wider autonomous allocation on hold.
+
+## Phase 4B.4 · Blind study complete, expansion held
+
+**GO for targeted development. NO-GO for wider execution and autonomous allocations.** The sealed sample covered 22 unseen views from 19 original assets. The blind run validated 20/22 primary records and retrieved 15/24 decisive facts. The separately labeled replay validated 22/22 and retrieved 16/24. The blind solver held all 23 cases, including all 20 independently adjudicable cases. Exact candidate eligibility was 0/43. The withheld funds across adjudicable placements totaled $2,700. [Phase 4B.4 report](phase4b4.md)
+
+The Seattle replay rediscovered the 7,100 ms source frame without the timestamp in the native input. The original locator retained it in 5/7 shift and jitter trials, and the updated two-bracket locator retained it in 7/7. The proof gate rejected mismatched source hashes, windows and conditions. All 108 regression tests passed, the original ten decisions reproduced, and the independent audit of 500 scored requests found zero numerical violations. The dataset and locked holdout were preserved. Thirty-five additional eligible views remain outside this evaluation.
+
+## Phase 4B.3 · Native video with independent verification selected
 
 Native Gemini video with bounded audio is the primary perception path. The selected architecture adds targeted original-resolution frames, local OCR, isolated soundtrack checks, and independent confirmation before the numerical solver can use a cue. The pilot covered six authorized video views from five assets. It preserved source PTS and bounded the Cursor clip at 3,000 ms. [Architecture and experimental results](phase4b3.md)
 
