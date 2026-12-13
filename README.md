@@ -29,10 +29,11 @@ Build your agent and evaluator in `code/`. Use the Python starter files or anoth
 - Generate one campaign plan for each request in `dataset/marketing_requests.csv`. Write the generated file to `output.csv` in the repository root.
 - Run your evaluator on the agent traces for the scored requests and include the results in `code.zip`.
 
-After implementing the Python starter, run it with the command below.
+Install the official OpenAI SDK and configure Gemini, Luna, and the media tools using the [solution README](code/README.md). Run the agent and its independent evaluator from the checkout root.
 
 ```bash
 python3 code/main.py
+python3 code/evaluation/main.py
 ```
 
 The blank template at [`dataset/output.csv`](./dataset/output.csv) shows the required header. Submit the `output.csv` generated at the repository root.
@@ -114,19 +115,7 @@ chat_transcript.zip
 
 Include setup instructions and commands to reproduce `output.csv` and the evaluator results in your solution README. Explain how your agent uses comparisons, how your evaluator reviews decisions, and any nondeterminism that affects reproducibility.
 
-From the repository root, archive the contents of `code/` so the reports land at `evaluation/evaluation.md` and `evaluation/usage_report.md` inside the ZIP. Follow the [Code ZIP instructions](SUBMISSION.md#code-zip) to exclude local files, and move any earlier `code.zip` aside before packaging.
-
-**macOS and Linux**
-
-```bash
-(cd code && zip -r ../code.zip . -x '__pycache__/*' '*/__pycache__/*' '.venv/*' '*/.venv/*' 'node_modules/*' '*/node_modules/*')
-```
-
-**Windows PowerShell**
-
-```powershell
-Compress-Archive -Path .\code\* -DestinationPath .\code.zip
-```
+From the repository root, run `python3 code/tools/stage_runtime.py submission-stage` to copy the production runtime into a fresh stage. Copy the scored run's trace, manifest and both reports into the stage's `evaluation/` directory. Follow the [Code ZIP instructions](SUBMISSION.md#code-zip) to archive the stage. See the [engineering state](code/docs/STATE.md) for the current readiness verdicts.
 
 ### Submit with Orchestrate MCP
 

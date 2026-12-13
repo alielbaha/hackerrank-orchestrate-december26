@@ -9,9 +9,9 @@ from shutil import copytree
 from tempfile import TemporaryDirectory
 import unittest
 
-from evaluation.main import attach, check_case
+from evaluation.historical import attach, check_case
 from evidence import DATASET, Evidence
-from main import solve
+from historical import solve
 from metrics import primary_metric
 from requirements import (
     BookingConstraints, BookingMode, CapacityConversion, CohortCertificate, CreativeFactor, EconomicTerms,

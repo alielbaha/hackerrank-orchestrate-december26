@@ -13,7 +13,7 @@ from metrics import cost_per_outcome, primary_metric, report_status, secondary_m
 from requirements import (BookingConstraints, BookingMode, LimitOperator, Objective, PartialAudit,
                           PooledPerformance, Requirements, Resolution, exact, number)
 from optimization import BudgetModel, Rate, SpendCap, capacity_cents, dollars, optimize_divisible, quote_cents
-from semantic import authorization, language_of_copy
+from semantic import language_of_copy
 
 
 @dataclass
@@ -229,7 +229,8 @@ def group_placements(source, items, req):
     return grouped
 
 
-def placements(source, req: Requirements, *, obligations=None, reviewed_media=True):
+def placements(source, req: Requirements, *, obligations=None, reviewed_media=True, condition_gate=None,
+               evidence_provider=None):
     scopes = source.scopes()
     target = set()
     items = []
@@ -294,7 +295,12 @@ def placements(source, req: Requirements, *, obligations=None, reviewed_media=Tr
                 item.unresolved_audit = True
     items = group_placements(source, items, req)
     if obligations is not None:
-        placement_obligation = authorization(source, req, items, signed_creative_condition, reviewed_media=reviewed_media)
+        if evidence_provider is not None:
+            placement_obligation = evidence_provider.authorization(source, req, items)
+        else:
+            from historical_authorization import authorization
+            placement_obligation = authorization(source, req, items, signed_creative_condition,
+                                                 reviewed_media=reviewed_media, condition_gate=condition_gate)
         if placement_obligation:
             obligations.append(placement_obligation)
     for item in items:

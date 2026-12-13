@@ -4,9 +4,10 @@ from copy import deepcopy
 from fractions import Fraction
 import unittest
 
-from evaluation.main import attach, audit_assignment, check_case
+from evaluation.historical import attach, audit_assignment, check_case
 from evidence import AmbiguousSnapshot, DATASET, Evidence, assignment_basis, latest_snapshot
-from main import read_requests, solve
+from main import read_requests
+from historical import solve
 from metrics import report_status
 from requirements import ReportDefinition, ReportStage, Requirements
 

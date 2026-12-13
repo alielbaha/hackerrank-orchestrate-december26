@@ -11,7 +11,7 @@ import unittest
 from economics import account_value_terms, current_terms
 from evaluation.numerical import enumeration_oracle, money_cents, standard_allocation_score
 from evidence import DATASET
-from main import solve
+from historical import solve
 from optimization import BudgetModel, Quote, QuotedLeg, Rate, SpendCap, optimize_divisible, optimize_quotes
 from requirements import BookingConstraints, DatedEconomicTerms, EconomicTerms, Objective, Requirements, ValueBasis
 

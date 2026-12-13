@@ -11,7 +11,7 @@ from select_4b4 import OUT, freeze
 def decision_snapshot(solve, request, audit, db):
     plan, trace = solve(request)
     gate = next(event for event in trace if event["step"] == "obligations")
-    return {"allocations": sorted((a["ad_variant_id"], a["scope"]["scope_id"], a["allocation_usd"])
+    return {"allocations": sorted([a["ad_variant_id"], a["scope"]["scope_id"], a["allocation_usd"]]
                                  for a in plan["allocations_json"]),
             "unallocated": plan["unallocated_budget_usd"], "state": gate["state"],
             "authorizations": [{k: e[k] for k in ("ad_id", "scope_id", "status", "source_ids")}

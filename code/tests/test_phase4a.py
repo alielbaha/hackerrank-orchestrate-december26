@@ -10,13 +10,14 @@ from types import SimpleNamespace
 import unittest
 
 from bookings import block_sensitivity
-from evaluation.main import attach, check_case
+from evaluation.historical import attach, check_case
 from evaluation.semantic import audit_scored_plan
 from evidence import DATASET, assignment_basis
 from experiments import parse_slots
 from main import solve, write_plan_rows
 from requirements import BookingConstraints, EconomicTerms, Objective, ReportDefinition, ReportSource, Requirements
-from semantic import catalog_gate, language_of_copy, zero_followup
+from historical_authorization import catalog_gate
+from semantic import language_of_copy, zero_followup
 
 
 class Phase4Release(unittest.TestCase):

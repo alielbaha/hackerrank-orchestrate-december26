@@ -1,6 +1,5 @@
-"""Solve released or typed requests and write development artifacts."""
+"""Solve marketing requests and serialize the published campaign plan."""
 
-import argparse
 import csv
 from dataclasses import asdict
 from datetime import date
@@ -20,7 +19,7 @@ from requirements import (
     BookingConstraints, BookingMode, EconomicTerms, Guardrail, LimitOperator, MatchedComparison, Objective,
     Obligation, ObligationImpact, PooledPerformance, Requirements, Resolution, exact, number,
 )
-from semantic import (LANGUAGE, PEER, PLACEMENT, ZERO, approved_cues, benchmark, creative_brief_references,
+from semantic import (LANGUAGE, PEER, PLACEMENT, ZERO, benchmark, creative_brief_references,
                       future_draft, supplementary, zero_followup)
 
 
@@ -30,10 +29,14 @@ HEADER = (
 )
 
 
-def solve(request, dataset=DATASET, *, numeric_only=False, reviewed_media=True):
+def solve(request, dataset=DATASET, *, numeric_only=False, reviewed_media=None, condition_gate=None,
+          evidence_provider=None):
+    if evidence_provider is None and reviewed_media is None and not numeric_only and condition_gate is None:
+        from production.provider import live_provider
+        evidence_provider = live_provider(root=Path(dataset).resolve().parent)
     req = request if isinstance(request, Requirements) else Requirements.from_request(request)
     guardrail = req.guardrail
-    with Evidence(dataset, req.case_id) as source:
+    with Evidence(dataset, req.case_id, historical_stills=evidence_provider is None) as source:
         source.cite(req.case_id, f"Cutoff {req.cutoff}, budget USD {number(req.budget)}, "
                                f"{guardrail.metric} {guardrail.operator} {number(guardrail.limit)}%.")
         requirement_fields = asdict(req)
@@ -44,7 +47,8 @@ def solve(request, dataset=DATASET, *, numeric_only=False, reviewed_media=True):
                       requirements=json.loads(compact_json(requirement_fields)))
         brief = source.brief(req.campaign_id)
         obligations = []
-        items, target, blocked = placements(source, req, obligations=obligations, reviewed_media=reviewed_media)
+        items, target, blocked = placements(source, req, obligations=obligations, reviewed_media=reviewed_media,
+                                            condition_gate=condition_gate, evidence_provider=evidence_provider)
         funding_keys = {item.key for item in items}
         matched = []
         rationale = []
@@ -276,7 +280,19 @@ def solve(request, dataset=DATASET, *, numeric_only=False, reviewed_media=True):
                 obligations.append(Obligation("served creative interpretation", ObligationImpact.CREATIVE))
         if followup:
             comparisons.append(followup)
-        approved_creative, approved_tests = approved_cues(source, req, items, allocations)
+        if evidence_provider is None:
+            from historical_authorization import approved_cues
+            approved_creative, approved_tests = approved_cues(source, req, items, allocations)
+        else:
+            approved_creative = [{
+                "ad_variant_id": event["ad_id"], "element": "approved creative",
+                "reference": event["detail"], "proposed_change": "Keep the verified creative for this placement.",
+            } for event in source.trace if event["step"] == "placement_authorization"
+                 and event["category"] == "verified" and any(
+                     row["ad_variant_id"] == event["ad_id"] and row["scope"]["scope_id"] == event["scope_id"]
+                     for row in allocations) and (event["reviewed_media"] or event["catalog_condition"])]
+            approved_creative = evidence_provider.recommendations(source, req, approved_creative)
+            approved_tests = []
         creative.extend(approved_creative)
         comparisons.extend(approved_tests)
         draft_obligation, draft_test = future_draft(source, req, items, allocations)
@@ -437,22 +453,8 @@ def write_csv(path, plans):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cases", nargs="+", required=True, help="explicit public development case IDs")
-    parser.add_argument("--out", type=Path, default=Path("development/phase2"))
-    args = parser.parse_args()
-    rows = read_requests(DATASET / "sample_marketing_requests.csv", args.cases)
-    runs = [solve(row) for row in rows]
-    fixture = json.loads(Path(__file__).with_name("docs").joinpath("discrete-economics.fixture.json")
-                         .read_text(encoding="utf-8"))
-    economics, economics_trace = solve_fixture(**fixture_inputs(fixture))
-    args.out.mkdir(parents=True, exist_ok=True)
-    write_csv(args.out / "output.csv", [plan for plan, _ in runs])
-    (args.out / "economics.json").write_text(compact_json(economics) + "\n", encoding="utf-8", newline="\n")
-    with (args.out / "trace.jsonl").open("w", encoding="utf-8", newline="\n") as file:
-        for trace in [trace for _, trace in runs] + [economics_trace]:
-            for event in trace:
-                file.write(compact_json(event) + "\n")
+    from production.run import cli
+    cli(solve, DATASET)
 
 
 if __name__ == "__main__":

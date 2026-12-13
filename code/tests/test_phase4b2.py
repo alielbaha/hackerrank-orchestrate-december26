@@ -17,7 +17,8 @@ from evaluation.semantic import audit_scored_plan
 from evidence import DATASET, Evidence
 from gemini_observer import (MODEL, PROPERTIES, GeminiObserver, InvalidObservation, MediaInput, PilotLedger,
                              ProviderError, Rates, SpendingLimit, load_project_credentials, provider_usage)
-from main import read_requests, solve
+from main import read_requests
+from historical import solve
 from observation_cache import key, view_identity
 from pilot_4b2 import CASES, pilot
 

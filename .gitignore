@@ -6,6 +6,10 @@
 /output.csv
 /submission-stage/
 /development/
+/code/evaluation/run.json
+/code/evaluation/trace.jsonl
+/code/evaluation/semantic_audit.jsonl
+__pycache__/
 .env
 .env.*
 !.env.example

@@ -8,9 +8,10 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from decision import Placement
-from evaluation.main import attach, check_case, check_economics, read_plans
+from evaluation.historical import attach, check_case, check_economics, read_plans
 from evidence import DATASET, assignment_basis, latest_snapshot
-from main import fixture_inputs, read_requests, solve, solve_fixture, write_csv
+from main import fixture_inputs, read_requests, solve_fixture, write_csv
+from historical import solve
 from metrics import report_status
 from requirements import Requirements
 
